@@ -10,21 +10,18 @@ A Streamlit web application that recognizes handwritten digits from 0 to 9 using
 
 - Draw a digit on an on-screen canvas with adjustable brush thickness.
 - Predict a digit from 0 to 9 using a trained CNN.
+- Automatically trains and caches `digit_model.keras` on first run if the file is not already uploaded.
 - Inspect the centered 28×28 preprocessed input image fed into the model.
 - Display the top prediction's confidence and probabilities for all digits.
-- Clear the canvas and try another digit.
 
 ## Files
 
-- `app.py` — Streamlit application and image preprocessing.
-- `train_model.py` — trains and saves the convolutional neural network.
-- `requirements.txt` — Python dependencies.
+- `app.py` — Streamlit application, image preprocessing, and automatic model fallback training.
+- `train_model.py` — standalone script to pre-train and save `digit_model.keras`.
+- `requirements.txt` — flexible Python dependencies compatible with Streamlit Community Cloud.
 - `README.md` — setup and deployment instructions.
-- `digit_model.keras` — generated trained model file (created by running `python train_model.py`).
 
 ## Run locally
-
-Use Python 3.11 for compatibility with the pinned TensorFlow version.
 
 ```bash
 python -m venv .venv
@@ -37,26 +34,20 @@ Activate the environment:
 .venv\Scripts\Activate.ps1
 ```
 
-**Windows Command Prompt**
-```bat
-.venv\Scripts\activate.bat
-```
-
 **macOS/Linux**
 ```bash
 source .venv/bin/activate
 ```
 
-Install dependencies and train the model:
+Install dependencies and run:
 
 ```bash
-python -m pip install --upgrade pip
 pip install -r requirements.txt
-python train_model.py
-```
-
-Start the app:
-
-```bash
 streamlit run app.py
 ```
+
+## Deploy on Streamlit Community Cloud
+
+1. Upload `app.py`, `train_model.py`, `requirements.txt`, and `README.md` to your GitHub repository.
+2. In Streamlit Community Cloud, click **Reboot app** (or deploy from your repo with main file `app.py`).
+3. On the very first visit, the app will train and save `digit_model.keras` automatically if it isn't in the repo.
