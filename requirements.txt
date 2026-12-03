@@ -1,0 +1,5 @@
+streamlit
+streamlit-drawable-canvas
+tensorflow
+numpy<2.1.0
+Pillow
